@@ -11,21 +11,21 @@ A [Tableau][tableau] extension that automatically extracts excerpts from
 
 ## Overview
 
-The excerpt extension processes your Tableau posts and extracts excerpts for use
-in post index pages. Excerpts are stored in the post frontmatter in the same
-format as the source and rendered with the appropriate converter; for Markdown
-content, this would be `Tableau.markdown/1`.
+The excerpt extension processes your Tableau posts and extracts excerpts for
+use in post index pages. Excerpts are stored in the post frontmatter in the
+same format as the source and rendered with the appropriate converter; for
+Markdown content, this would be `Tableau.MDExExtension`.
 
-Excerpts can be explicitly marked with range markers (`<!--excerpt:start-->` and
-`<!--excerpt:end-->`), a split marker (`<!--more-->`), or extracted using
+Excerpts can be explicitly marked with range markers (`<!--excerpt:start-->`
+and `<!--excerpt:end-->`), a split marker (`<!--more-->`), or extracted using
 configurable fallback strategies (paragraphs, sentences, or words).
 
 Format-specific processor modules handle paragraph detection for fallback
 extraction and cleaning of format-specific syntax (footnotes, reference links,
 or other syntax).
 
-See the guides below for detailed usage and the [module documentation][docs] for
-configuration options.
+See the guides below for detailed usage and the [module documentation][docs]
+for configuration options.
 
 ## Usage
 

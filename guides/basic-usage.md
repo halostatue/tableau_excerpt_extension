@@ -2,8 +2,8 @@
 
 TableauExcerptExtension extracts excerpts from your Tableau posts for use in
 post index pages and feeds. Simply enable the extension in your
-`config/config.exs` and it will now process all posts to ensure that there's an
-`excerpt` value.
+`config/config.exs` and it will now process all posts to ensure that there's
+an `excerpt` value.
 
 ```elixir
 config :tableau, TableauExcerptExtension,
@@ -12,9 +12,9 @@ config :tableau, TableauExcerptExtension,
 
 ## Post Processing
 
-If a post already has an `excerpt` field in its frontmatter, it's left unchanged
-(regardless of value). Otherwise, the extension scans the post body using one of
-three methods.
+If a post already has an `excerpt` field in its frontmatter, it's left
+unchanged (regardless of value). Otherwise, the extension scans the post body
+using one of three methods.
 
 1. **Range markers**: Content between `<!--excerpt:start-->` and
    `<!--excerpt:end-->` will be extracted as the `excerpt`;
@@ -62,7 +62,7 @@ defmodule MySite.PostsPage do
 
   defp render_post_excerpt(%{excerpt: excerpt}) when not in [nil, ""] do
     div do
-      Tableau.markdown(excerpt)
+      Tableau.MDExExtension.convert(excerpt)
     end
   end
 
@@ -73,8 +73,8 @@ end
 ## Strategies for Excerpt Extraction
 
 `TableauExcerptExtension` supports three modes of pulling an excerpt from the
-post. Two of them (range and split markers) require specific modification to the
-source content.
+post. Two of them (range and split markers) require specific modification to
+the source content.
 
 ### Range Marker Extraction
 
@@ -101,8 +101,8 @@ It can span multiple paragraphs.
 More content here that won't be in the excerpt.
 ```
 
-Range markers take precedence over `<!--more-->` markers, allowing you to choose
-exactly what appears in the excerpt regardless of post structure.
+Range markers take precedence over `<!--more-->` markers, allowing you to
+choose exactly what appears in the excerpt regardless of post structure.
 
 Range marker extraction includes _any_ content elements within the range
 markers, except those transformed in excerpt post-processing.
@@ -110,8 +110,8 @@ markers, except those transformed in excerpt post-processing.
 ### Split Marker Extraction
 
 Add `<!--more-->` to your post markdown where you want the excerpt to end. As
-with range marker extraction, this will typically be after a complete paragraph,
-but may be anywhere in the text.
+with range marker extraction, this will typically be after a complete
+paragraph, but may be anywhere in the text.
 
 ```markdown
 ---
@@ -128,8 +128,8 @@ This is more detail that will also be in the excerpt.
 This content will only appear on the full post page, not in the excerpt.
 ```
 
-Split marker extraction includes _any_ content elements before the split marker,
-except those transformed in excerpt post-processing.
+Split marker extraction includes _any_ content elements before the split
+marker, except those transformed in excerpt post-processing.
 
 ### Structural Extraction
 
@@ -147,8 +147,8 @@ Words are defined as space separated text.
 
 Prior to structural extraction, the format processor's `filter_paragraphs/1`
 function is called to ensure that only paragraph-like blocks are included in
-processing. For Markdown content, this excludes headings, horizontal rules, and
-similar content.
+processing. For Markdown content, this excludes headings, horizontal rules,
+and similar content.
 
 ## Excerpt Post-Processing
 
@@ -157,7 +157,7 @@ incomplete, so the format processor's `clean/2` function is called with the
 excerpt and the full post body for resolution.
 
 For Markdown content, this ensures that both footnote references (`[^1]`) and
-definitions (`[^1]: text`) are removed, and that reference links (`[link][ref]`)
-are converted to inline links (`[link](uri)`). This ensures excerpts are clean
-and self-contained, even when extracted from posts that use advanced markdown
-features.
+definitions (`[^1]: text`) are removed, and that reference links
+(`[link][ref]`) are converted to inline links (`[link](uri)`). This ensures
+excerpts are clean and self-contained, even when extracted from posts that use
+advanced markdown features.

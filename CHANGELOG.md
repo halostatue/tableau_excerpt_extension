@@ -1,5 +1,9 @@
 # TableauExcerptExtension Changelog
 
+## 1.1.1 / 2026-12-10
+
+- Support Tableau 0.31.
+
 ## 1.1.0 / 2026-02-09
 
 - Added a new excerpt strategy, range markers, configured with the `:range`
@@ -14,14 +18,14 @@
   mitigated with the new range marker feature.
 
 - Extracted Markdown processing to a new pluggable format processor system via
-  the `TableauExcerptExtension.Processor` behaviour. This is configured with the
-  `:processors` configuration option.
+  the `TableauExcerptExtension.Processor` behaviour. This is configured with
+  the `:processors` configuration option.
 
 - Added guides.
 
 ## 1.0.2 / 2025-01-26
 
-- Added [usage rules](./usage-rules.md) for use with [`usage_rules`][urules].
+- Added [usage rules](usage-rules.md) for use with [`usage_rules`][urules].
 
   The usage rules were built with the assistance of [Kiro][kiro].
 

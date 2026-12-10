@@ -152,7 +152,12 @@ defmodule TableauExcerptExtension do
 
   @impl Tableau.Extension
   def pre_build(token) do
-    {:ok, Map.put(token, :posts, Enum.map(token.posts, &put_new_excerpt(&1, token.extensions.excerpt.config)))}
+    {:ok,
+     Map.put(
+       token,
+       :posts,
+       Enum.map(token.posts, &put_new_excerpt(&1, token.extensions.excerpt.config))
+     )}
   end
 
   defp put_new_excerpt(%{excerpt: _} = post, _config), do: post
@@ -167,9 +172,11 @@ defmodule TableauExcerptExtension do
     end
   end
 
+  # sobelow_skip ["DOS.StringToAtom"]
   defp get_processor(filename, processors) do
+    # TODO: When Tableau 0.31+ is _required_, this can be replaced with the page `ext`.
     "." <> ext = Path.extname(filename)
-    # credo:disable-for-next-line
+    # credo:disable-for-next-line Credo.Check.Warning.UnsafeToAtom
     ext_atom = String.to_atom(ext)
 
     Map.get(processors, ext_atom, Passthrough)
@@ -191,6 +198,7 @@ defmodule TableauExcerptExtension do
 
   defp extract_range(_body, false, _processor), do: nil
 
+  # sobelow_skip ["DOS.Regex"]
   defp extract_range(body, config, processor) do
     pattern = Regex.compile!("#{config.start}(.*?)#{config.end}", "s")
 
@@ -306,6 +314,7 @@ defmodule TableauExcerptExtension do
 
   defp resolve_range_config(%{range: false} = config), do: {:ok, config}
 
+  # sobelow_skip ["DOS.Regex"]
   defp resolve_range_config(%{range: %{start: start_pattern, end: end_pattern}} = config) do
     with {:ok, start_regex} <- Regex.compile(start_pattern),
          {:ok, end_regex} <- Regex.compile(end_pattern) do
@@ -323,10 +332,14 @@ defmodule TableauExcerptExtension do
 
   defp resolve_marker_config(%{marker: false} = config), do: {:ok, config}
 
+  # sobelow_skip ["DOS.Regex"]
   defp resolve_marker_config(%{marker: %{pattern: pattern}} = config) do
     case Regex.compile(pattern) do
-      {:ok, regex} -> {:ok, put_in(config, [:marker, :pattern], regex)}
-      {:error, _} -> {:error, "marker.pattern must be a valid regular expression, got: #{inspect(pattern)}"}
+      {:ok, regex} ->
+        {:ok, put_in(config, [:marker, :pattern], regex)}
+
+      {:error, _} ->
+        {:error, "marker.pattern must be a valid regular expression, got: #{inspect(pattern)}"}
     end
   end
 
@@ -337,10 +350,16 @@ defmodule TableauExcerptExtension do
   defp resolve_fallback_config(%{fallback: fallback} = config) do
     case fallback do
       %{strategy: bad_strategy} when bad_strategy not in [:paragraph, :sentence, :word] ->
-        {:error, "fallback.strategy must be one of :paragraph, :sentence, or :word, got: #{inspect(bad_strategy)}"}
+        {:error,
+         "fallback.strategy must be one of :paragraph, :sentence, or :word, got: #{inspect(bad_strategy)}"}
 
       %{count: nil} ->
-        {:ok, put_in(config, [:fallback, :count], Map.fetch!(@fallback_strategy_count, fallback.strategy))}
+        {:ok,
+         put_in(
+           config,
+           [:fallback, :count],
+           Map.fetch!(@fallback_strategy_count, fallback.strategy)
+         )}
 
       %{count: count} when not is_integer(count) or count < 1 ->
         {:error, "fallback.count must be a positive integer, got: #{inspect(count)}"}

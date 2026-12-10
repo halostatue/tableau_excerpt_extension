@@ -24,7 +24,8 @@ defmodule ConfigTest do
     end
 
     test "validates fallback.strategy" do
-      assert {:error, "fallback.strategy must be one of :paragraph, :sentence, or :word, got: :invalid"} =
+      assert {:error,
+              "fallback.strategy must be one of :paragraph, :sentence, or :word, got: :invalid"} =
                TableauExcerptExtension.config(%{fallback: %{strategy: :invalid}})
     end
 
@@ -43,7 +44,9 @@ defmodule ConfigTest do
 
     test "compiles the marker.pattern regex" do
       assert {:ok, %{marker: %{pattern: %Regex{}}}} =
-               TableauExcerptExtension.config(%{marker: %{pattern: "<!--\\s*(?:more|fold)\\s*-->"}})
+               TableauExcerptExtension.config(%{
+                 marker: %{pattern: "<!--\\s*(?:more|fold)\\s*-->"}
+               })
     end
 
     test "applies default counts based on strategy" do
@@ -69,7 +72,9 @@ defmodule ConfigTest do
 
     test "compiles range patterns to regexes" do
       {:ok, config} =
-        TableauExcerptExtension.config(%{range: %{start: "<!--\\s*start\\s*-->", end: "<!--\\s*end\\s*-->"}})
+        TableauExcerptExtension.config(%{
+          range: %{start: "<!--\\s*start\\s*-->", end: "<!--\\s*end\\s*-->"}
+        })
 
       assert %Regex{} = config.range.start_pattern
       assert %Regex{} = config.range.end_pattern
