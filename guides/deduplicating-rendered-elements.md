@@ -91,7 +91,7 @@ defmodule MySite.PostsPage do
     {posts_with_cleaned_excerpts, scripts} =
       Enum.reduce(posts, {[], MapSet.new()}, fn post, {acc_posts, acc_scripts} ->
         excerpt = post[:excerpt] || ""
-        html = Tableau.markdown(excerpt)
+        html = Tableau.MDExExtension.convert(excerpt)
         post_scripts = extract_scripts(html)
         cleaned = strip_scripts(html)
 
@@ -118,18 +118,19 @@ end
 
 ### How It Works
 
-1. **`process_excerpts/1`** - Processes all posts in a single reduce, returning
-   posts with cleaned excerpt HTML and a deduplicated set of scripts
+1. **`process_excerpts/1`** - Processes all posts in a single reduce,
+   returning posts with cleaned excerpt HTML and a deduplicated set of scripts
 
-2. **`extract_scripts/1`** - Uses regex to find all `<script>` tags in the HTML
+2. **`extract_scripts/1`** - Uses regex to find all `<script>` tags in the
+   HTML
 
 3. **`strip_scripts/1`** - Removes all `<script>` tags from the HTML
 
 4. **Deduplication** - Uses `MapSet` to automatically deduplicate identical
    scripts
 
-5. **Rendering** - Posts with cleaned excerpts render inline, collected scripts
-   render once at the end
+5. **Rendering** - Posts with cleaned excerpts render inline, collected
+   scripts render once at the end
 
 ## Additional Transformations
 
@@ -139,6 +140,6 @@ sequential IDs (`id="mermaid-1"`), each excerpt will independently generate
 `mermaid-1`, causing ID collisions when multiple excerpts appear on the same
 page.
 
-You could extend `process_excerpts/1` to renumber these IDs sequentially across
-all excerpts, or transform them to use post-specific prefixes. The
+You could extend `process_excerpts/1` to renumber these IDs sequentially
+across all excerpts, or transform them to use post-specific prefixes. The
 implementation is then a simple matter of programming.

@@ -1,13 +1,12 @@
 defmodule TableauExcerptExtension.MixProject do
   use Mix.Project
 
-  @app :tableau_excerpt_extension
   @project_url "https://github.com/halostatue/tableau_excerpt_extension"
-  @version "1.1.0"
+  @version "1.1.1"
 
   def project do
     [
-      app: @app,
+      app: :tableau_excerpt_extension,
       description: "A Social Media Account Extension for Tableau",
       version: @version,
       source_url: @project_url,
@@ -22,16 +21,17 @@ defmodule TableauExcerptExtension.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
         plt_add_apps: [:mix],
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt"
+        plt_local_path: "priv/plts/project",
+        plt_core_path: "priv/plts/core"
+      ],
+      hex: [
+        ignore_advisories: hex_ignore_advisories()
       ]
     ]
   end
 
   def application do
-    [
-      extra_applications: [:logger]
-    ]
+    [extra_applications: [:logger]]
   end
 
   def cli do
@@ -53,7 +53,7 @@ defmodule TableauExcerptExtension.MixProject do
     [
       maintainers: "Austin Ziegler",
       licenses: ["Apache-2.0"],
-      files: ~w(lib .formatter.exs mix.exs *.md),
+      files: ~w(lib .formatter.exs mix.exs *.md guides),
       links: %{
         "Source" => @project_url,
         "Issues" => @project_url <> "/issues"
@@ -63,26 +63,26 @@ defmodule TableauExcerptExtension.MixProject do
 
   defp deps do
     [
-      {:tableau, "~> 0.28"},
+      {:tableau, "~> 0.30", optional: true},
+      {:mdex, "~> 0.14", optional: true},
       {:castore, "~> 1.0", optional: true},
       {:credo, "~> 1.0", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:floki, "~> 0.36", only: [:test]},
-      {:excoveralls, "~> 0.18", only: [:test]},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},
-      {:quokka, "~> 2.6", only: [:dev, :test], runtime: false}
+      {:excoveralls, "~> 0.18", only: [:dev, :test]},
+      {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.14", only: [:dev, :test]},
+      {:usage_rules, "~> 1.3", only: [:dev, :test]}
     ]
   end
 
   defp docs do
     [
-      main: "TableauExcerptExtension",
+      main: "readme",
       extras: [
         "README.md",
-        "guides/basic-usage.md": [
-          filename: "basic-usage",
-          title: "Basic Usage"
-        ],
+        "guides/basic-usage.md": [filename: "basic-usage", title: "Basic Usage"],
         "guides/deduplicating-rendered-elements.md": [
           filename: "deduplicating-rendered-elements",
           title: "Deduplicating Rendered Elements"
@@ -100,7 +100,7 @@ defmodule TableauExcerptExtension.MixProject do
       ],
       source_ref: "v#{@version}",
       source_url: @project_url,
-      canonical: "https://hexdocs.pm/#{@app}"
+      canonical: "https://tableau-excerpt-extension.hexdocs.pm/"
     ]
   end
 
@@ -108,5 +108,9 @@ defmodule TableauExcerptExtension.MixProject do
     [
       tool: ExCoveralls
     ]
+  end
+
+  defp hex_ignore_advisories do
+    []
   end
 end

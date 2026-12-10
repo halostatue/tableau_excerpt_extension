@@ -1,7 +1,7 @@
 # TableauExcerptExtension Usage Rules
 
-TableauExcerptExtension is a Tableau extension that extracts excerpts from posts
-for use in index pages and feeds.
+TableauExcerptExtension is a Tableau extension that extracts excerpts from
+posts for use in index pages and feeds.
 
 ## Core Principle
 
@@ -9,9 +9,11 @@ If a post already has an `excerpt` field, it is unmodified. Otherwise, the
 extension extracts an excerpt using one of three methods (in order of
 precedence):
 
-1. **Range markers** - Content between `<!--excerpt:start-->` and `<!--excerpt:end-->`
+1. **Range markers** - Content between `<!--excerpt:start-->` and
+   `<!--excerpt:end-->`
 2. **Split marker** - Content before `<!--more-->`
-3. **Structural extraction** - First paragraph(s), sentence(s), or word(s) based on text structure
+3. **Structural extraction** - First paragraph(s), sentence(s), or word(s)
+   based on text structure
 
 ## Configuration
 
@@ -261,9 +263,11 @@ config :tableau, TableauExcerptExtension,
 
 ## Format Processing
 
-Excerpts are processed by format-specific processors. For Markdown (`.md` files):
+Excerpts are processed by format-specific processors. For Markdown (`.md`
+files):
 
-1. **Structural extraction filtering** - Headings and horizontal rules excluded from paragraph detection
+1. **Structural extraction filtering** - Headings and horizontal rules
+   excluded from paragraph detection
 2. **Footnotes removed** - Both references `[^1]` and definitions `[^1]: text`
 3. **Reference links converted** - `[text][ref]` becomes `[text](url)`
 
@@ -272,10 +276,12 @@ Unknown formats use the Passthrough processor (no filtering or cleaning).
 ## Rendering Excerpts
 
 Excerpts are stored in the same format as the source and must be rendered with
-the appropriate converter (e.g., `Tableau.markdown/1` for Markdown excerpts).
+the appropriate converter (e.g., `Tableau.MDExExtension` for Markdown
+excerpts).
 
 See the [Basic Usage guide](guides/basic-usage.md) for rendering examples and
-the [Deduplicating Rendered Elements guide](guides/deduplicating-rendered-elements.md)
+the
+[Deduplicating Rendered Elements guide](guides/deduplicating-rendered-elements.md)
 for handling duplicate scripts/styles when rendering multiple excerpts.
 
 ## Common Gotchas
@@ -283,11 +289,11 @@ for handling duplicate scripts/styles when rendering multiple excerpts.
 1. **All extraction methods disabled** - Setting `:range`, `:marker`, and
    `:fallback` all to `false` logs a warning and disables the extension.
 
-2. **Pattern is string** - The `:pattern` and `:start`/`:end` values are strings
-   that get compiled to Regex, not Regex literals.
+2. **Pattern is string** - The `:pattern` and `:start`/`:end` values are
+   strings that get compiled to Regex, not Regex literals.
 
-3. **Marker removal affects body** - When `:remove` is `true`, the post `:body`
-   field is updated to remove the marker(s).
+3. **Marker removal affects body** - When `:remove` is `true`, the post
+   `:body` field is updated to remove the marker(s).
 
 4. **Range marker removal default** - Range markers default to `:remove` being
    `false` (kept in body), while split marker defaults to `true` (removed).
@@ -302,13 +308,13 @@ for handling duplicate scripts/styles when rendering multiple excerpts.
    string is only appended if truncation happens mid-sentence (no ending
    punctuation).
 
-7. **Paragraph detection** - Paragraphs are split on double newlines (`\n\n+`).
-   Single newlines within paragraphs are preserved.
+7. **Paragraph detection** - Paragraphs are split on double newlines
+   (`\n\n+`). Single newlines within paragraphs are preserved.
 
 ## Resources
 
-- **[Hex Package](https://hex.pm/packages/tableau_excerpt_extension)** - Package
-  on Hex.pm
+- **[Hex Package](https://hex.pm/packages/tableau_excerpt_extension)** -
+  Package on Hex.pm
 - **[HexDocs](https://hexdocs.pm/tableau_excerpt_extension)** - Complete API
   documentation
 - **[GitHub Repository](https://github.com/halostatue/tableau_excerpt_extension)** -

@@ -88,7 +88,9 @@ defmodule TableauExcerptExtensionTest do
       More content.
       """
 
-      excerpt = process_page(body, range: %{start: "\\[excerpt-begin\\]", end: "\\[excerpt-finish\\]"})
+      excerpt =
+        process_page(body, range: %{start: "\\[excerpt-begin\\]", end: "\\[excerpt-finish\\]"})
+
       assert excerpt == "Custom range excerpt."
     end
 
@@ -326,7 +328,9 @@ defmodule TableauExcerptExtensionTest do
       """
 
       excerpt = process_page(body)
-      assert excerpt == ~s|Check out [this link](https://example.com "Example Title") for more info.|
+
+      assert excerpt ==
+               ~s|Check out [this link](https://example.com "Example Title") for more info.|
     end
 
     test "handles reference links with no matching definition" do
@@ -460,7 +464,9 @@ defmodule TableauExcerptExtensionTest do
       """
 
       excerpt = process_page(body, range: false)
-      assert excerpt == "First paragraph.\n\n<!--excerpt:start-->\nRange content.\n<!--excerpt:end-->"
+
+      assert excerpt ==
+               "First paragraph.\n\n<!--excerpt:start-->\nRange content.\n<!--excerpt:end-->"
     end
 
     test "handles case where range and marker are disabled" do

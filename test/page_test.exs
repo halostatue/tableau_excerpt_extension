@@ -53,7 +53,10 @@ defmodule PageTest do
       assert String.contains?(post.body, "This is the full post content")
     end
 
-    test "processes multiple posts with different excerpt scenarios", %{token: token, tmp_dir: dir} do
+    test "processes multiple posts with different excerpt scenarios", %{
+      token: token,
+      tmp_dir: dir
+    } do
       # Create multiple posts with different excerpt scenarios
       File.write!(Path.join(dir, "post-with-marker.md"), """
       ---
@@ -107,7 +110,9 @@ defmodule PageTest do
 
       # Post with fallback: first paragraph used as excerpt
       fallback_post = posts_by_title["Post with Fallback"]
-      assert fallback_post.excerpt == "This is the first paragraph that should be used as excerpt."
+
+      assert fallback_post.excerpt ==
+               "This is the first paragraph that should be used as excerpt."
 
       # Post with existing excerpt: preserved unchanged, body not modified
       existing_post = posts_by_title["Post with Existing Excerpt"]
@@ -166,14 +171,20 @@ defmodule PageTest do
 
       [post] = token.posts
       # Reference link should be converted to inline link in excerpt
-      assert post.excerpt == ~s|Check out [this link](https://example.com "Example Site") for more info.|
+      assert post.excerpt ==
+               ~s|Check out [this link](https://example.com "Example Site") for more info.|
+
       # Original body should still have reference definition
       assert String.contains?(post.body, "[ref]: https://example.com")
     end
 
     test "handles different fallback strategies", %{token: token, tmp_dir: dir} do
       # Configure word-based fallback
-      word_config = TableauExcerptExtension.PageCase.build_config(fallback: %{strategy: :word, count: 5, more: "..."})
+      word_config =
+        TableauExcerptExtension.PageCase.build_config(
+          fallback: %{strategy: :word, count: 5, more: "..."}
+        )
+
       token = put_in(token.extensions.excerpt.config, word_config)
 
       File.write!(Path.join(dir, "word-fallback-post.md"), """
